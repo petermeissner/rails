@@ -85,6 +85,26 @@ public class OperatingRound_18Chesapeake extends OperatingRound {
                 && locations.stream().anyMatch(yellowTileLaysThisTurn::contains);
     }
 
+    /**
+     * Rule 11.7: if more than one company has excess trains, they discard in
+     * operating order. The generic code asks them in player order instead.
+     */
+    @Override
+    protected void setTrainsToDiscard() {
+        possibleActions.clear();
+        if (!checkForExcessTrains()) return;
+
+        doneAllowed.set(false);
+        for (PublicCompany company : operatingCompanies.view()) {
+            if (company.getPortfolioModel().getNumberOfTrains() > company.getCurrentTrainLimit()
+                    && company.getPresident() != null) {
+                playerManager.setCurrentPlayer(company.getPresident());
+                generateGroupedDiscardActions(company);
+                return;
+            }
+        }
+    }
+
     @Override
     protected void setSpecialTokenLays() {
         super.setSpecialTokenLays();
