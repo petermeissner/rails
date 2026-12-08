@@ -14,6 +14,20 @@ public class OperatingRound_18Chesapeake extends OperatingRound {
         super(parent, id);
     }
 
+    /**
+     * Rule 9: if all players pass during the private company auction, an
+     * operating round is held, which counts as a normal operating round. So a
+     * train is exported at its end (rule 11.9), as after the last operating
+     * round of a set, before the auction resumes.
+     */
+    @Override
+    protected void finishRound() {
+        if (companyManager.getNextUnfinishedStartPacket() != null) {
+            checkForeignSales();
+        }
+        super.finishRound();
+    }
+
     @Override
     protected void setSpecialTokenLays() {
         super.setSpecialTokenLays();
