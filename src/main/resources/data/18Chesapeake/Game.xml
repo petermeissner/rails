@@ -9,6 +9,7 @@
 			<StockRound class="net.sf.rails.game.specific._18Chesapeake.StockRound_18Chesapeake">
 				<NoSaleInFirstSR/>
 			</StockRound>
+			<ShareSellingRound class="net.sf.rails.game.specific._18Chesapeake.ShareSellingRound_18Chesapeake"/>
 			<OperatingRound class="net.sf.rails.game.specific._18Chesapeake.OperatingRound_18Chesapeake">
                 <EmergencyTrainBuying mustBuyCheapestTrain="yes" mayBuyFromCompany="yes"/>
             </OperatingRound>
