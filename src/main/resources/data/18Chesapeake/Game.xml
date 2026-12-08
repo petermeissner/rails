@@ -6,7 +6,7 @@
 			<PlayerShareLimit percentage="60">
 			</PlayerShareLimit>			
 			<BankPoolLimit percentage="50"/>
-			<StockRound>
+			<StockRound class="net.sf.rails.game.specific._18Chesapeake.StockRound_18Chesapeake">
 				<NoSaleInFirstSR/>
 			</StockRound>
 			<OperatingRound class="net.sf.rails.game.specific._18Chesapeake.OperatingRound_18Chesapeake">
